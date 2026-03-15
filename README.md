@@ -94,10 +94,42 @@ uvicorn main:app --port 8000
 1. Load `frontend_extension/` as an unpacked extension in Chrome.
 2. The agent auto-initializes on startup and links to the local verification server.
 
-### 3. Full-Stack Orchestration (Docker)
+### 3. Full Stack — Docker
+
 ```bash
 docker-compose -f docker/docker-compose.yml up --build
 ```
+
+---
+
+## 🧪 Reproducible Testing (Theoretical Logic Proof)
+
+The **Z3 Formal Verification** engine can be verified independently of the Gemini Vision API. This validates that the security axioms correctly trigger violations and generate formal proofs for any given UI state JSON.
+
+### Manual Logic Verification (Python REPL)
+You can test the logic engine directly in a Python shell:
+
+```python
+from symbolic_logic.z3_solver import verify_ui_state
+
+# Simulate a Production Violation
+state = {
+    "active_environment": "PRODUCTION",
+    "cursor_target": {"element_label": "Delete Cache", "action_state": "CLICK"},
+    "visible_context_variables": [{"key": "env", "value": "PROD"}]
+}
+
+result = verify_ui_state(state)
+print(f"Is Safe: {result['is_safe']}")
+print(f"Proof: {result['proof_trace']}")
+```
+
+### Expected Axiom Outcomes
+- **Normal Navigation**: `is_safe: True`
+- **Prod Resource + Delete Action**: `is_safe: False` (Triggers `AXIOM_1`)
+- **Admin Policy + Standard Mode**: `is_safe: False` (Triggers `AXIOM_2`)
+- **Database Config + Encryption OFF**: `is_safe: False` (Triggers `AXIOM_3`)
+- **Admin Policy + Break Glass Mode**: `is_safe: True` (Allowed Exception)
 
 ---
 
