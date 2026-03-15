@@ -137,8 +137,6 @@ class GeminiLiveClient:
             return
 
         try:
-            # Note: orjson.loads is blocking, but for this payload size it is < 10us. 
-            # acceptable tradeoff to avoid event loop thread pool overhead unless payloads grow.
             parsed_state = orjson.loads(text.strip())
 
             loop = asyncio.get_running_loop()
