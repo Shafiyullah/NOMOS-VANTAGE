@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+websockets
+pydantic
+z3-solver
+google-genai
+python-dotenv
+orjson
+uvloop; sys_platform != 'win32'
+google-cloud-firestore
+tenacity

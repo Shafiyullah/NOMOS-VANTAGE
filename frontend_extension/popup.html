@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NOMOS-VANTAGE Configuration</title>
+    <style>
+        body {
+            width: 320px;
+            padding: 24px;
+            margin: 0;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #0f172a; /* slate-900 */
+            color: #f8fafc; /* slate-50 */
+            box-sizing: border-box;
+        }
+        .header-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .logo-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #38bdf8;
+            border-radius: 50%;
+            margin-right: 12px;
+            box-shadow: 0 0 10px #38bdf8;
+        }
+        h2 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #94a3b8; /* slate-400 */
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            box-sizing: border-box;
+            background-color: rgba(30, 41, 59, 0.5); /* slate-800 translucent */
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            color: #f8fafc;
+            border-radius: 6px;
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+            background-color: rgba(30, 41, 59, 0.8);
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #0ea5e9, #3b82f6);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.025em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            background: linear-gradient(to right, #0284c7, #2563eb);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        #status {
+            margin-top: 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #10b981; /* emerald-500 */
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 8px;
+            border-radius: 4px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(-5px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #status.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="header-container">
+        <div class="logo-dot"></div>
+        <h2>NOMOS-VANTAGE</h2>
+    </div>
+    
+    <div class="form-group">
+        <label for="wsUrl">Z3 Logic Engine (WSS)</label>
+        <input type="text" id="wsUrl" placeholder="ws://localhost:8000/ws" />
+    </div>
+
+    <button id="saveBtn">Apply Configuration</button>
+    <div id="status">Settings Applied & Socket Reset</div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
