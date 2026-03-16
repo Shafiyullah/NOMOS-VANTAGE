@@ -32,3 +32,4 @@ build/
 *.ntvs*
 *.njsproj
 *.sln
+gcp-service-account.json    

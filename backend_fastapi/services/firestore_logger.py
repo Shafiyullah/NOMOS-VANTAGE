@@ -1,6 +1,6 @@
 import asyncio
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, Any, Optional
 from google.cloud import firestore
 from tenacity import retry, wait_exponential, stop_after_attempt, retry_if_exception_type
@@ -106,18 +106,15 @@ class AsyncFirestoreBatcher:
 batch_writer = AsyncFirestoreBatcher()
 
 # The wrapper method maintaining the original API interface for the rest of the app
-async def log_violation(axiom_id: str, message: str, context: dict, agent_action_taken: str = "NONE"):
+async def log_violation(violation_proof: str, action_attempted: str):
     if not FIRESTORE_ENABLED:
         return
 
     record = {
-        'timestamp': datetime.utcnow().isoformat(),
-        'severity': 'CRITICAL',
-        'axiom_id': axiom_id,
-        'violation_message': message,
-        'agent_context': context,
-        'intervention_type': 'AR_BLOCK_ENFORCED',
-        'agent_action_taken': agent_action_taken
+        "timestamp": datetime.now(timezone.utc),
+        "action_blocked": action_attempted,
+        "z3_formal_proof": violation_proof,
+        "status": "REVERT_COMPLETE"
     }
     
     batch_writer.enqueue_violation(record)

@@ -6,7 +6,6 @@ import time
 from fastapi import WebSocket
 from pydantic import BaseModel, ValidationError
 from datetime import datetime
-
 from neural_perception.system_instructions import GEMINI_SYSTEM_INSTRUCTION
 from symbolic_logic.z3_solver import verify_ui_state
 from services.firestore_logger import log_violation
@@ -166,10 +165,8 @@ class GeminiLiveClient:
                 # Task leakage fix: safely track the background write
                 self._track_task(
                     log_violation(
-                        axiom_id=evaluation.get("axiom_id", "UNKNOWN"),
-                        message=violation_msg,
-                        context=parsed_state,
-                        agent_action_taken="revert_unsafe_infrastructure_change"
+                        violation_proof=proof_trace or violation_msg,
+                        action_attempted=evaluation.get("axiom_id", "UNKNOWN")
                     )
                 )
 

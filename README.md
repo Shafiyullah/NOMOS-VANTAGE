@@ -2,8 +2,8 @@
   <h1>NOMOS-VANTAGE</h1>
   <p><strong>Neuro-Symbolic Active Security Agent for Cloud Infrastructure</strong></p>
   <p>
-    <img src="https://img.shields.io/badge/Python-3.14-blue?logo=python" />
-    <img src="https://img.shields.io/badge/FastAPI-0.115-green?logo=fastapi" />
+    <img src="https://img.shields.io/badge/Python-3.13+-blue?logo=python" />
+    <img src="https://img.shields.io/badge/FastAPI-0.135-green?logo=fastapi" />
     <img src="https://img.shields.io/badge/Z3-4.13%20SMT-red" />
     <img src="https://img.shields.io/badge/Gemini-3%20Flash%20Live-orange?logo=google" />
     <img src="https://img.shields.io/badge/Chrome%20Extension-MV3-yellow?logo=googlechrome" />
